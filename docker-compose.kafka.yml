@@ -1,0 +1,79 @@
+services:
+  kafka1:
+    image: redpandadata/redpanda:latest
+    container_name: gevensoft-kafka-1
+    hostname: kafka1
+    command:
+      - redpanda
+      - start
+      - --smp 1
+      - --memory 512M
+      - --node-id 0
+      - --kafka-addr 0.0.0.0:9092
+      - --advertise-kafka-addr localhost:9092
+      - --rpc-addr 0.0.0.0:33145
+      - --advertise-rpc-addr kafka1:33145
+      - --seeds kafka1:33145
+    ports:
+      - "9092:9092"
+    networks:
+      - kafka-net
+    volumes:
+      - gevensoft_kafka1_data:/var/lib/redpanda/data
+
+  kafka2:
+    image: redpandadata/redpanda:latest
+    container_name: gevensoft-kafka-2
+    hostname: kafka2
+    depends_on:
+      - kafka1
+    command:
+      - redpanda
+      - start
+      - --smp 1
+      - --memory 512M
+      - --node-id 1
+      - --kafka-addr 0.0.0.0:9092
+      - --advertise-kafka-addr localhost:9093
+      - --rpc-addr 0.0.0.0:33145
+      - --advertise-rpc-addr kafka2:33145
+      - --seeds kafka1:33145
+    ports:
+      - "9093:9092"
+    networks:
+      - kafka-net
+    volumes:
+      - gevensoft_kafka2_data:/var/lib/redpanda/data
+
+  kafka3:
+    image: redpandadata/redpanda:latest
+    container_name: gevensoft-kafka-3
+    hostname: kafka3
+    depends_on:
+      - kafka1
+    command:
+      - redpanda
+      - start
+      - --smp 1
+      - --memory 512M
+      - --node-id 2
+      - --kafka-addr 0.0.0.0:9092
+      - --advertise-kafka-addr localhost:9094
+      - --rpc-addr 0.0.0.0:33145
+      - --advertise-rpc-addr kafka3:33145
+      - --seeds kafka1:33145
+    ports:
+      - "9094:9092"
+    networks:
+      - kafka-net
+    volumes:
+      - gevensoft_kafka3_data:/var/lib/redpanda/data
+
+networks:
+  kafka-net:
+    driver: bridge
+
+volumes:
+  gevensoft_kafka1_data:
+  gevensoft_kafka2_data:
+  gevensoft_kafka3_data:

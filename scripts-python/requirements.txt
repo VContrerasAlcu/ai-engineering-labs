@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+psycopg2-binary
+qdrant-client
+langchain-ollama
+langchain-qdrant
+langchain
+langchain-core
